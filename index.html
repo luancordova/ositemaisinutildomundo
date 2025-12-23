@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Ápice da Inutilidade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            transition: background-color 0.5s;
+        }
+
+        .shaky {
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        #flee-button {
+            transition: all 0.1s ease;
+        }
+    </style>
+</head>
+<body class="bg-yellow-100 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="max-w-2xl w-full bg-white border-8 border-black p-8 shadow-[15px_15px_0px_0px_rgba(0,0,0,1)] text-center">
+        <h1 class="text-4xl font-bold mb-4 uppercase tracking-tighter">Bem-vindo ao Nada</h1>
+        <p class="mb-6 text-lg">Parabéns! Gastou eletricidade e tempo de vida para carregar esta página.</p>
+
+        <!-- Contador de Cliques Inúteis -->
+        <div class="bg-gray-100 p-4 border-4 border-black mb-8">
+            <p class="text-xl">Cliques Totalmente Desperdiçados:</p>
+            <span id="click-counter" class="text-6xl font-black">0</span>
+        </div>
+
+        <!-- Botão que foge -->
+        <div class="relative h-32 mb-8 flex items-center justify-center border-2 border-dashed border-gray-400">
+            <button id="flee-button" class="absolute bg-red-500 text-white font-bold py-2 px-6 border-b-4 border-red-700 active:border-b-0 hover:bg-red-400">
+                CLIQUE AQUI PARA GANHAR NADA
+            </button>
+        </div>
+
+        <!-- Gerador de Fatos Óbvios -->
+        <div class="border-t-4 border-black pt-6">
+            <button onclick="generateObviousFact()" class="bg-blue-500 text-white font-bold py-2 px-4 border-b-4 border-blue-700 active:border-b-0 mb-4">
+                Gerar Facto Óbvio
+            </button>
+            <p id="fact-display" class="text-lg font-bold min-h-[1.5em]"></p>
+        </div>
+    </div>
+
+    <footer class="mt-12 text-gray-400 text-xs">
+        &copy; 2024 - Este site não utiliza cookies porque não se importa consigo.
+    </footer>
+
+    <script>
+        let count = 0;
+        const counterDisplay = document.getElementById('click-counter');
+        const fleeBtn = document.getElementById('flee-button');
+        const factDisplay = document.getElementById('fact-display');
+
+        // Incrementar cliques em qualquer lugar
+        document.addEventListener('click', () => {
+            count++;
+            counterDisplay.innerText = count;
+            
+            if (count % 10 === 0) {
+                document.body.style.backgroundColor = `#${Math.floor(Math.random()*16777215).toString(16)}`;
+            }
+        });
+
+        // Botão que foge do rato
+        fleeBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            fleeBtn.style.position = 'fixed';
+            fleeBtn.style.left = x + 'px';
+            fleeBtn.style.top = y + 'px';
+        });
+
+        // Factos óbvios
+        const facts = [
+            "Se fechar os olhos, deixará de ver.",
+            "A água molha as coisas que toca.",
+            "Um minuto dura exatamente 60 segundos.",
+            "Este texto está escrito numa língua.",
+            "Ontem foi antes de hoje.",
+            "Se carregar no botão novamente, outro facto aparecerá.",
+            "O gelo é frio porque não é quente."
+        ];
+
+        function generateObviousFact() {
+            const randomFact = facts[Math.floor(Math.random() * facts.length)];
+            factDisplay.innerText = randomFact;
+            factDisplay.classList.add('shaky');
+            setTimeout(() => factDisplay.classList.remove('shaky'), 500);
+        }
+
+        // Impedir que o botão de fugir seja clicado
+        fleeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Substituído alert por uma mensagem no lugar do facto
+            factDisplay.innerText = "COMO CONSEGUIU?! Isso não deveria ser possível. Mas não ganhou nada.";
+        });
+    </script>
+</body>
+</html>
